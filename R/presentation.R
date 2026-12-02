@@ -39,6 +39,14 @@
 #' @param md_extensions Character vector. Markdown extensions to enable. Default: NULL.
 #' @param pandoc_args Character vector. Additional arguments to pass to Pandoc.
 #'   Default: NULL.
+#' @param logo Character. Path to the footer logo image. Default: the WUR
+#'   footer image shipped with the package.
+#' @param front Character. Path to the title page logo image. Default: the WUR
+#'   logo shipped with the package.
+#' @param titlegraphic Character. Path to an image for the title slide. Only
+#'   passed to Pandoc when set. Default: NULL.
+#' @param finalgraphic Character. Path to an image for the final slide. Only
+#'   passed to Pandoc when set. Default: NULL.
 #'
 #' @return An R Markdown output format object suitable for use in R Markdown documents.
 #'   When used in an R Markdown YAML header, produces a Beamer presentation in PDF format

@@ -8,10 +8,16 @@
 
 #' Custom report format
 #'
-#' @param ... Additional arguments passed to bookdown output formats
+#' A `bookdown` PDF output format with numbered sections, a table of contents
+#' and a custom page header.
+#'
+#' @param left_header Text for the left page header. Default: "".
+#' @param right_header Text for the right page header. Default: "".
+#' @param ... Additional arguments passed to [bookdown::pdf_document2()].
+#'
+#' @return An `rmarkdown` output format.
 #'
 #' @export
-
 working_document <- function(left_header = "", right_header = "", ...) {
 
   includes <- rmarkdown::includes(

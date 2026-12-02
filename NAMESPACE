@@ -1,5 +1,11 @@
-export("presentation")
-export("wmreport")
 import("knitr")
 import("rmarkdown")
 import("xml2")
+importFrom("stats", "setNames")
+importFrom("utils", "modifyList")
+
+export("presentation")
+export("qmd_wmreport")
+export("wmreport")
+export("working_document")
+export("wmr_render")

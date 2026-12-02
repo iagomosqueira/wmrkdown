@@ -1,62 +1,41 @@
 ---
-title: ""
-subtitle: ""
-author: 
-  - Name Surname (WMR)^[Wageningen Marine Research, IJmuiden (NL), <name.surname@wur.nl>]
-date: "`r format(Sys.time(), '%d %B, %Y')`"
-output:
-  officedown::rdocx_document:
-    reference_num: true
-    number_sections: false
-    base_format: "bookdown::word_document2"
-  bookdown::html_document2:
-    toc: true
-  bookdown::pdf_document2:
-    toc: true
-    number_sections: yes
-    fig_caption: yes
-    latex_engine: pdflatex
-    keep_tex: no
-documentclass: scrartcl
-fontsize: 12pt
-toc-depth: 1
-bibliography: boot/initial/references.bib
-csl: boot/initial/ices-journal-of-marine-science.csl
-tags:
-abstract: |
-  Abstract as one line
-license: Creative Commons Attribution-ShareAlike 4.0 International Public License
+title: "Report title"
+subtitle: "Subtitle of the report"
+author:
+  - name: Author name (WMR)
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+abstract: "Short summary, shown on the Summary page."
+keywords: [keyword1, keyword2]
+report_number: "C000/26"
+place: "Wageningen"
+month: "Month"
+year: 2026
+institute_1: "Wageningen Marine Research"
+bas_code: ""
+theme: "Theme name"
+project_number: "00000000"
+client: "Client name"
+reviewer_name: "Reviewer name"
+reviewer_function: "Researcher"
+reviewer_date: ""
+approver_name: "Approver name"
+approver_function: "Head of department"
+approver_date: ""
+output: wmrkdown::wmreport
 ---
 
-```{r, knitr, echo=FALSE, message=FALSE}
-library(knitr)
-opts_chunk$set(echo=FALSE, message=FALSE, warning=FALSE,
-  out.width="65%", fig.pos="p")
-if (!isTRUE(pandoc_to() == "docx")) opts_chunk$set(fig.align="center")
-if (isTRUE(pandoc_to() == "docx")) opts_chunk$set(dpi=400)
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
 ```
-
-# Executive summary {-}
 
 # Introduction
 
-# Material and Methods
+Text of the introduction. Cite like this: see \@ref(fig:example).
 
-## Data
+# Methods
 
-## Model
+```{r example, fig.cap = "Caption of the figure.", out.width = "70%"}
+plot(1:10)
+```
 
-# Results
-
-# Discussion
-
-## Limitations
-
-## Conclusions
-
-# References {-}
-
-::: {#refs}
-:::
-
-# Annex 1 Title
+Render with `rmarkdown::render()`.

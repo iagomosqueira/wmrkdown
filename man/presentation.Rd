@@ -22,7 +22,13 @@ presentation(
   citation_package = c("default", "natbib", "biblatex"),
   includes = NULL,
   md_extensions = NULL,
-  pandoc_args = NULL
+  pandoc_args = NULL,
+  logo = system.file("rmarkdown", "templates", "presentation", "resources",
+    "footer_wur.png", package = "wmrkdown"),
+  front = system.file("rmarkdown", "templates", "presentation", "resources",
+    "logo_wur.png", package = "wmrkdown"),
+  titlegraphic = NULL,
+  finalgraphic = NULL
 )
 }
 \arguments{
@@ -70,6 +76,18 @@ Default: NULL.}
 
 \item{pandoc_args}{Character vector. Additional arguments to pass to Pandoc.
 Default: NULL.}
+
+\item{logo}{Character. Path to the footer logo image. Default: the WUR
+footer image shipped with the package.}
+
+\item{front}{Character. Path to the title page logo image. Default: the WUR
+logo shipped with the package.}
+
+\item{titlegraphic}{Character. Path to an image for the title slide. Only
+passed to Pandoc when set. Default: NULL.}
+
+\item{finalgraphic}{Character. Path to an image for the final slide. Only
+passed to Pandoc when set. Default: NULL.}
 }
 \value{
 An R Markdown output format object suitable for use in R Markdown documents.

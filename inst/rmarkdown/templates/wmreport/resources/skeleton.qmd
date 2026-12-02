@@ -1,0 +1,41 @@
+---
+title: "Report title"
+subtitle: "Subtitle of the report"
+author:
+  - name: Author name (WMR)
+date: today
+abstract: "Short summary, shown on the Summary page."
+keywords: [keyword1, keyword2]
+report_number: "C000/26"
+place: "Wageningen"
+month: "Month"
+year: 2026
+institute_1: "Wageningen Marine Research"
+bas_code: ""
+theme: "Theme name"
+project_number: "00000000"
+client: "Client name"
+reviewer_name: "Reviewer name"
+reviewer_function: "Researcher"
+reviewer_date: ""
+approver_name: "Approver name"
+approver_function: "Head of department"
+approver_date: ""
+format: docx
+---
+
+# Introduction
+
+Text of the introduction. Cite like this: see @fig-example.
+
+# Methods
+
+```{r}
+#| label: fig-example
+#| fig-cap: "Caption of the figure."
+#| out-width: "70%"
+#| echo: false
+plot(1:10)
+```
+
+Render with `wmr_render("<name>.qmd")`.
