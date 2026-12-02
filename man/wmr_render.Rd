@@ -26,7 +26,7 @@ folder or other template files need to exist in the project.
 \examples{
 \dontrun{
 # new Quarto report from the package template (creates ./myreport/myreport.qmd)
-qmd_wmreport("myreport", dir = "myreport")
+use_wmreport_qmd("myreport", dir = "myreport")
 wmr_render("myreport/myreport.qmd")
 
 # existing report, using the package reference doc and filter

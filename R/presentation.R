@@ -67,10 +67,10 @@
 #'
 #' @examples
 #' \dontrun{
-#' # Draft a presentation Rmd
-#' draft("test.Rmd", template="wur", package="wmrkdown", edit=FALSE)
+#' # Create a presentation Rmd
+#' use_presentation("test", title = "My talk")
 #' # Convert to pdf
-#'  render("test/test.Rmd")
+#'  render("test.Rmd")
 #' }
 #'
 #' @seealso

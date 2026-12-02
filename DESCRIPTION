@@ -8,7 +8,7 @@ Description: A series of templates are provided that allow using (R)markdown and
 URL: https://github.com/iagomosqueira/wmrkdown
 BugReports: https://github.com/iagomosqueira/wmrkdown/issues
 Depends: rmarkdown, knitr
-Imports: bookdown, xml2
+Imports: bookdown, xml2, yaml
 Suggests: quarto
 License: EUPL
 Encoding: UTF-8

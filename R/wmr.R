@@ -37,7 +37,7 @@ wmr_asset <- function(file) {
 #' @examples
 #' \dontrun{
 #' # new Quarto report from the package template (creates ./myreport/myreport.qmd)
-#' qmd_wmreport("myreport", dir = "myreport")
+#' use_wmreport_qmd("myreport", dir = "myreport")
 #' wmr_render("myreport/myreport.qmd")
 #'
 #' # existing report, using the package reference doc and filter
@@ -77,9 +77,8 @@ wmr_render <- function(input, ...) {
 #' `output_format` of [rmarkdown::render()]:
 #'
 #' ```r
-#' # new R Markdown report from the package template (creates ./myreport/)
-#' rmarkdown::draft("myreport", template = "wmreport", package = "wmrkdown",
-#'   create_dir = TRUE)
+#' # new R Markdown report (creates ./myreport/myreport.Rmd)
+#' use_wmreport("myreport", title = "My report")
 #' # render the new report
 #' rmarkdown::render("myreport/myreport.Rmd", output_format = wmreport())
 #' ```

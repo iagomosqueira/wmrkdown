@@ -8,10 +8,10 @@ The goal of wmrkdown is to provide `rmarkdown` and Quarto versions of WMR docume
 
 | Template | Format | Output | Create with | Render with |
 |---|---|---|---|---|
-| Presentation | R Markdown | PDF (Beamer) | `rmarkdown::draft()`, `template = "presentation"` | `rmarkdown::render()` |
-| Working document | R Markdown | PDF | `rmarkdown::draft()`, `template = "working_document"` | `rmarkdown::render()` |
-| WMR report | R Markdown | Word (docx) | `rmarkdown::draft()`, `template = "wmreport"` | `rmarkdown::render()` |
-| WMR report | Quarto (qmd) | Word (docx) | `qmd_wmreport()` | `wmr_render()` |
+| Presentation | R Markdown | PDF (Beamer) | `use_presentation()` | `rmarkdown::render()` |
+| Working document | R Markdown | PDF | `use_working_document()` | `rmarkdown::render()` |
+| WMR report | R Markdown | Word (docx) | `use_wmreport()` | `rmarkdown::render()` |
+| WMR report | Quarto (qmd) | Word (docx) | `use_wmreport_qmd()` | `wmr_render()` |
 
 ## Installation
 
@@ -47,7 +47,8 @@ The package provides:
 - `presentation()`, a Beamer output format with WUR styling, used in the YAML of a presentation.
 - `working_document()`, a PDF output format with numbered sections and a custom header.
 - `wmreport()`, a Word output format with the WMR reference document and Lua filter, used in the YAML of an R Markdown report.
-- `qmd_wmreport()`, which creates a new Quarto report.
+- `use_presentation()`, `use_working_document()` and `use_wmreport()`, which create an R Markdown file from a template. Named arguments set YAML fields in the new file.
+- `use_wmreport_qmd()`, which creates a new Quarto report.
 - `wmr_render()`, which renders a Quarto report to the WMR Word style.
 
 Templates for `rmarkdown::draft()` live in `inst/rmarkdown/templates/`: `presentation`, `working_document` and `wmreport`.
@@ -56,13 +57,12 @@ Templates for `rmarkdown::draft()` live in `inst/rmarkdown/templates/`: `present
 
 ### Presentation
 
-Create the presentation file `example.Rmd` in the current folder:
+Create the presentation file `example.Rmd` in the current folder. Named arguments set YAML fields:
 
 ``` r
 library(wmrkdown)
 
-rmarkdown::draft("example.Rmd",
-  template = "presentation", package = "wmrkdown", edit = FALSE)
+use_presentation("example", title = "My talk", author = "Iago Mosqueira")
 ```
 
 Edit the file, then render it to PDF:
@@ -79,18 +79,19 @@ output: wmrkdown::presentation
 
 ### Working document
 
-Create the document `report.Rmd`:
+Create the document `report.Rmd`. Named arguments set YAML fields, including the header fields under `output`:
 
 ``` r
-rmarkdown::draft("report.Rmd",
-  template = "working_document", package = "wmrkdown", edit = FALSE)
+use_working_document("report", title = "Working document", right_header = "C000/26")
 ```
 
-Set the page headers in the YAML and render it to PDF:
+Edit the file, then render it to PDF:
 
 ``` r
 rmarkdown::render("report.Rmd")
 ```
+
+The header fields are set under the `working_document()` output format:
 
 ```yaml
 output:
@@ -101,14 +102,13 @@ output:
 
 ### WMR report (R Markdown)
 
-Create the report in its own folder. This creates `myreport/myreport.Rmd`:
+Create the report in its own folder. This creates `myreport/myreport.Rmd`, with named arguments setting YAML fields:
 
 ``` r
-rmarkdown::draft("myreport",
-  template = "wmreport", package = "wmrkdown", create_dir = TRUE, edit = FALSE)
+use_wmreport("myreport", title = "My report", report_number = "C000/26")
 ```
 
-Fill in the cover fields in the YAML (`title`, `report_number`, `reviewer_name`, ...) and render it to Word:
+Fill in the other cover fields in the YAML (`reviewer_name`, ...) and render it to Word:
 
 ``` r
 rmarkdown::render("myreport/myreport.Rmd")
@@ -127,7 +127,7 @@ Create the Quarto report `myreport/myreport.qmd`:
 ``` r
 library(wmrkdown)
 
-qmd_wmreport("myreport", dir = "myreport")
+use_wmreport_qmd("myreport", dir = "myreport")
 ```
 
 Edit the cover fields in the YAML, then render it to Word with the WMR reference document and filter:
@@ -165,4 +165,4 @@ quarto render myreport/myreport.qmd --to docx --metadata-file wmr.yml
 
 Both report types have the same cover fields and the same skeleton body: an introduction, a methods section and a figure with a caption.
 
-Each function has its own help page, for example `?qmd_wmreport` or `?wmr_render`.
+Each function has its own help page, for example `?use_wmreport_qmd` or `?wmr_render`.

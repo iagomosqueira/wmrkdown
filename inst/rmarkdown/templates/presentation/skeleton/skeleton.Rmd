@@ -26,7 +26,8 @@ knitr::opts_hooks$set(fig.cap = function(options) { options$fig.cap <- ""; optio
 Hello, world!
 
 ```{r}
-include_graphics("report/.png")
+hist(rnorm(1000))
+# include_graphics("report/plot.png")
 ```
 
 # Second Section

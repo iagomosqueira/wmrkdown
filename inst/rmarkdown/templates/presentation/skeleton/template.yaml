@@ -1,3 +1,0 @@
-format:
-  beamer:
-    template: "`r system.file('rmarkdown', 'templates', 'presentation', 'resources', 'template.tex', package='wmrkdown')`"
