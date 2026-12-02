@@ -136,6 +136,33 @@ Edit the cover fields in the YAML, then render it to Word with the WMR reference
 wmr_render("myreport/myreport.qmd")
 ```
 
+`wmr_render()` is a wrapper around `quarto::quarto_render()`. You can call Quarto directly with the same WMR reference document and Lua filter, from R or from the terminal.
+
+From R:
+
+``` r
+quarto::quarto_render("myreport/myreport.qmd", output_format = "docx",
+  metadata = list(format = list(docx = list(
+    "reference-doc" = system.file("wmr", "reference.docx", package = "wmrkdown"),
+    filters = list(system.file("wmr", "wmr.lua", package = "wmrkdown"))))))
+```
+
+From the terminal with the Quarto CLI, first create `wmr.yml` with the paths to the reference document and filter:
+
+```yaml
+format:
+  docx:
+    reference-doc: /path/to/wmrkdown/wmr/reference.docx
+    filters:
+      - /path/to/wmrkdown/wmr/wmr.lua
+```
+
+Replace `/path/to/wmrkdown` with the installed package folder (`system.file(package = "wmrkdown")` in R), then render:
+
+```sh
+quarto render myreport/myreport.qmd --to docx --metadata-file wmr.yml
+```
+
 Both report types have the same cover fields and the same skeleton body: an introduction, a methods section and a figure with a caption.
 
 Each function has its own help page, for example `?qmd_wmreport` or `?wmr_render`.
