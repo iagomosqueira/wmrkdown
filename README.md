@@ -15,10 +15,10 @@ The goal of wmrkdown is to provide `rmarkdown` and Quarto versions of WMR docume
 
 ## Installation
 
-You can install wmrkdown from [WUR git](https://git.wur.nl/wmrkdown/wmrkdown) with:
+You can install wmrkdown from [github](https://github.com/iagomosqueira/wmrkdown) with:
 
 ``` r
-devtools::install_git("https://git.wur.nl/wmrkdown/wmrkdown")
+devtools::install_git("https://github.com/iagomosqueira/wmrkdown")
 ```
 
 Make sure the required dependencies are available in your system:
