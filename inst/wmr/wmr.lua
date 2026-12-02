@@ -55,9 +55,13 @@ local function grid(rows, widths)
   return pandoc.utils.from_simple_table(pandoc.SimpleTable({}, aligns, widths, {}, rows))
 end
 
+-- two-column label/value table; rows with an empty value are dropped
 local function fields(rows)
   local g = {}
-  for _, r in ipairs(rows) do g[#g + 1] = {{line(r[1])}, {line(r[2])}} end
+  for _, r in ipairs(rows) do
+    if r[2] ~= "" then g[#g + 1] = {{line(r[1])}, {line(r[2])}} end
+  end
+  if #g == 0 then return nil end
   return grid(g, {0.35, 0.65})
 end
 
@@ -84,16 +88,32 @@ local function nonempty(values)
   return out
 end
 
+local function join(sep, values)
+  return table.concat(nonempty(values), sep)
+end
+
 local function cover(m)
   local b = {}
   local function add(x) b[#b + 1] = x end
-  add(line(field(m, "title"), "Title"))
-  add(line(field(m, "subtitle"), "Subtitle"))
-  add(line(""))
-  add(line("Author(s): " .. list(m, "author")))
-  add(line(field(m, "institute_1")))
-  add(line(field(m, "institute_2")))
-  add(line(""))
+  local function title_block()
+    if field(m, "title") ~= "" then add(line(field(m, "title"), "Title")) end
+    if field(m, "subtitle") ~= "" then add(line(field(m, "subtitle"), "Subtitle")) end
+    add(line(""))
+    local authors = list(m, "author")
+    if authors ~= "" then add(line("Author(s): " .. authors)) end
+    if field(m, "institute_1") ~= "" then add(line(field(m, "institute_1"))) end
+    if field(m, "institute_2") ~= "" then add(line(field(m, "institute_2"))) end
+    add(line(""))
+  end
+  local image = field(m, "cover_image")
+  if image ~= "" then
+    add(pandoc.Div({pandoc.Para({pandoc.Image({}, image, "", pandoc.Attr("", {}, {width = "16.5cm"}))})},
+      pandoc.Attr("", {}, {["custom-style"] = "Compact"})))
+    add(spacer(600))
+    title_block()
+    add(pagebreak())
+  end
+  title_block()
   local bas = field(m, "bas_code")
   if bas ~= "" then
     add(line("This research project was carried out by Wageningen Marine Research and subsidized by the Ministry of Agriculture, Fisheries, Food Security and Nature for the purposes of Policy Support Research Theme '"
@@ -101,19 +121,22 @@ local function cover(m)
   end
   add(spacer(4500))
   add(line("Wageningen Marine Research"))
-  add(line(table.concat(nonempty({field(m, "place"),
-    (field(m, "month") .. " " .. field(m, "year")):match("^%s*(.-)%s*$")}), ", ")))
+  local place_date = join(", ", {field(m, "place"), join(" ", {field(m, "month"), field(m, "year")})})
+  if place_date ~= "" then add(line(place_date)) end
   add(rule())
   add(spacer(1000))
   local conf = field(m, "confidential")
-  add(line("CONFIDENTIAL  " .. (conf ~= "" and conf or "no")))
+  if conf ~= "" then add(line("CONFIDENTIAL  " .. conf)) end
   local pubdate = field(m, "publication_date")
   if pubdate == "" then pubdate = field(m, "date_cover") ~= "" and field(m, "date_cover") or field(m, "date") end
-  add(line("Publication date: " .. pubdate))
-  add(pandoc.Div({pandoc.Para({
-    pandoc.Str("Wageningen Marine Research report "),
-    pandoc.Span({pandoc.Str(field(m, "report_number"))}, pandoc.Attr("I_Rapportnummer"))
-  })}))
+  if pubdate ~= "" then add(line("Publication date: " .. pubdate)) end
+  local report = field(m, "report_number")
+  if report ~= "" then
+    add(pandoc.Div({pandoc.Para({
+      pandoc.Str("Wageningen Marine Research report "),
+      pandoc.Span({pandoc.Str(report)}, pandoc.Attr("I_Rapportnummer"))
+    })}))
+  end
   if field(m, "funding") ~= "" then add(line(field(m, "funding"))) end
   add(spacer(1200))
   add(rule())
@@ -127,14 +150,21 @@ end
 local function colophon(m)
   local b = {}
   local function add(x) b[#b + 1] = x end
-  add(line(field(m, "place") .. ", Wageningen Marine Research, Wageningen Marine Research report "
-    .. field(m, "report_number")))
-  add(line(field(m, "pages") .. " pp.; number of tables " .. field(m, "n_tables")
-    .. "; number of ref. " .. field(m, "n_references")))
+  local function block(g)
+    if g then add(g); add(line("")) end
+  end
+  local report = field(m, "report_number")
+  add(line(join(", ", {field(m, "place"), "Wageningen Marine Research",
+    report ~= "" and ("Wageningen Marine Research report " .. report) or ""})))
+  local counts = {}
+  if field(m, "pages") ~= "" then counts[#counts + 1] = field(m, "pages") .. " pp." end
+  if field(m, "n_tables") ~= "" then counts[#counts + 1] = "number of tables " .. field(m, "n_tables") end
+  if field(m, "n_references") ~= "" then counts[#counts + 1] = "number of ref. " .. field(m, "n_references") end
+  if #counts > 0 then add(line(table.concat(counts, "; "))) end
   add(line(""))
-  add(line("Keywords: " .. list(m, "keywords")))
-  add(line(""))
-  add(fields({
+  local keywords = list(m, "keywords")
+  if keywords ~= "" then add(line("Keywords: " .. keywords)); add(line("")) end
+  block(fields({
     {"Name", field(m, "student_name")},
     {"Students registration number", field(m, "student_number")},
     {"Programme", field(m, "study_program")},
@@ -144,20 +174,18 @@ local function colophon(m)
     {"Place", field(m, "wmr_dept_loc")},
     {"Date", field(m, "date_cover") ~= "" and field(m, "date_cover") or field(m, "date")}
   }))
-  add(line(""))
-  add(fields({
+  block(fields({
     {"Client", field(m, "client")},
     {"Attn.:", field(m, "client_attn")},
     {"Address", field(m, "client_address")},
-    {"Zipcode, place", field(m, "client_zipcode") .. " " .. field(m, "client_place")},
+    {"Zipcode, place", join(" ", {field(m, "client_zipcode"), field(m, "client_place")})},
     {"BAS code (applied to projects funded by the Ministry of LVVN)", field(m, "bas_code")}
   }))
-  add(line(""))
-  add(line("This report can be downloaded for free from " .. field(m, "doi")))
+  if field(m, "doi") ~= "" then add(line("This report can be downloaded for free from " .. field(m, "doi"))) end
   add(line("Wageningen Marine Research provides no printed copies of reports"))
   add(line(""))
   add(line("Wageningen Marine Research is ISO 9001:2015 certified."))
-  add(line("Photo cover: " .. field(m, "photographer")))
+  if field(m, "photographer") ~= "" then add(line("Photo cover: " .. field(m, "photographer"))) end
   add(line(""))
   if field(m, "funding") ~= "" then add(line(field(m, "funding"))) end
   add(line("© " .. (field(m, "copyright_year") ~= "" and field(m, "copyright_year") .. " " or "") .. "Wageningen Marine Research"))
@@ -186,9 +214,15 @@ local function contents()
   return {line("Contents"), pandoc.RawBlock("openxml", toc), pagebreak()}
 end
 
-local function heading_unnumbered(text)
+local function xml_escape(s)
+  s = s:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")
+  return s
+end
+
+local function heading_unnumbered(text, level)
   return pandoc.RawBlock("openxml", string.format(
-    '<w:p><w:pPr><w:pStyle w:val="Heading1"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="0"/></w:numPr></w:pPr><w:r><w:t xml:space="preserve">%s</w:t></w:r></w:p>', text))
+    '<w:p><w:pPr><w:pStyle w:val="Heading%d"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="0"/></w:numPr></w:pPr><w:r><w:t xml:space="preserve">%s</w:t></w:r></w:p>',
+    level or 1, xml_escape(text)))
 end
 
 local function summary(m)
@@ -224,22 +258,29 @@ local function quality(m)
   return b
 end
 
+local function signoff(m, role)
+  local b = {}
+  local name = field(m, role .. "_name")
+  if name == "" then return b end
+  b[#b + 1] = line("Approved: " .. name)
+  if field(m, role .. "_function") ~= "" then b[#b + 1] = line(field(m, role .. "_function")) end
+  b[#b + 1] = line("Signature: use of digital signature only after demonstrable PERMISSION of the person himself")
+  if field(m, role .. "_date") ~= "" then b[#b + 1] = line("Date: " .. field(m, role .. "_date")) end
+  return b
+end
+
 local function justification(m)
   local b = {}
   local function add(x) b[#b + 1] = x end
   add(heading_unnumbered("Justification"))
-  add(line("Report " .. field(m, "report_number")))
-  add(line("Project Number: " .. field(m, "project_number")))
+  if field(m, "report_number") ~= "" then add(line("Report " .. field(m, "report_number"))) end
+  if field(m, "project_number") ~= "" then add(line("Project Number: " .. field(m, "project_number"))) end
   add(line("The scientific quality of this report has been peer reviewed by a colleague scientist and a member of the Management Team of Wageningen Marine Research"))
-  add(line("Approved: " .. field(m, "reviewer_name")))
-  add(line(field(m, "reviewer_function")))
-  add(line("Signature: use of digital signature only after demonstrable PERMISSION of the person himself"))
-  add(line("Date: " .. field(m, "reviewer_date")))
-  add(line(""))
-  add(line("Approved: " .. field(m, "approver_name")))
-  add(line(field(m, "approver_function")))
-  add(line("Signature: use of digital signature only after demonstrable PERMISSION of the person himself"))
-  add(line("Date: " .. field(m, "approver_date")))
+  local reviewer = signoff(m, "reviewer")
+  for _, x in ipairs(reviewer) do add(x) end
+  local approver = signoff(m, "approver")
+  if #reviewer > 0 and #approver > 0 then add(line("")) end
+  for _, x in ipairs(approver) do add(x) end
   return b
 end
 
@@ -313,24 +354,49 @@ function Math(el)
   return el
 end
 
+local function is_annex(b)
+  return b.t == "Header" and b.level == 1
+    and pandoc.utils.stringify(b.content):match("^Annex%s") ~= nil
+end
+
+-- Annex headings are unnumbered (as Summary and Justification); other headings
+-- in the annexes keep their level but are unnumbered too
+local function annexes(blocks)
+  local out = {}
+  for _, b in ipairs(blocks) do
+    if b.t == "Header" then
+      out[#out + 1] = heading_unnumbered(pandoc.utils.stringify(b.content), b.level)
+    else
+      out[#out + 1] = b
+    end
+  end
+  return out
+end
+
 function Pandoc(doc)
   local m = {}
   for k, v in pairs(doc.meta) do m[k] = v end
   for _, k in ipairs({"title", "subtitle", "author", "date", "abstract"}) do doc.meta[k] = nil end
 
   -- bibliography (citeproc Div 'refs') and any '# References' section go after
-  -- the body, before Quality Assurance
-  local body, refs, in_refs = {}, {}, false
+  -- the body, before Quality Assurance; '# Annex ...' sections and everything
+  -- after the first one go after Justification
+  local body, refs, annex, in_refs, in_annex = {}, {}, {}, false, false
   for _, b in ipairs(doc.blocks) do
-    if b.t == "Header" and b.level == 1 then
-      in_refs = pandoc.utils.stringify(b.content) == "References"
-    end
-    if in_refs then
-      refs[#refs + 1] = b
-    elseif b.t == "Div" and b.identifier == "refs" then
-      refs[#refs + 1] = b
+    if in_annex or is_annex(b) then
+      in_annex = true
+      annex[#annex + 1] = b
     else
-      body[#body + 1] = b
+      if b.t == "Header" and b.level == 1 then
+        in_refs = pandoc.utils.stringify(b.content) == "References"
+      end
+      if in_refs then
+        refs[#refs + 1] = b
+      elseif b.t == "Div" and b.identifier == "refs" then
+        refs[#refs + 1] = b
+      else
+        body[#body + 1] = b
+      end
     end
   end
   -- citeproc fills an empty Div with id 'refs' in place; without one it appends
@@ -348,6 +414,7 @@ function Pandoc(doc)
   append(out, refs)
   append(out, quality(m))
   append(out, justification(m))
+  append(out, annexes(annex))
   append(out, back_cover(m))
   doc.blocks = out
   return doc

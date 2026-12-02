@@ -18,6 +18,14 @@ def main(src, dst):
     with zipfile.ZipFile(src) as zin:
         doc = zin.read("word/document.xml").decode("utf8")
         rels = zin.read("word/_rels/document.xml.rels").decode("utf8")
+        footer = zin.read("word/" + PAGE_FOOTER).decode("utf8")
+        # English footer as in WMR reports: "N of N | Wageningen Marine Research Report"
+        for old, new in (('<w:t xml:space="preserve">van </w:t>', '<w:t xml:space="preserve">of </w:t>'),
+                         ('<w:t xml:space="preserve">Wageningen Marine Research report </w:t>',
+                          '<w:t xml:space="preserve">Wageningen Marine Research Report </w:t>')):
+            if footer.count(old) != 1:
+                raise SystemExit("footer text not found: %s" % old)
+            footer = footer.replace(old, new)
 
         doc, n = re.subn(r'<w:footerReference w:type="even" r:id="rId10"/>', "", doc)
         if n != 1:
@@ -56,6 +64,8 @@ def main(src, dst):
                     data = doc.encode("utf8")
                 elif item.filename == "word/_rels/document.xml.rels":
                     data = rels.encode("utf8")
+                elif item.filename == "word/" + PAGE_FOOTER:
+                    data = footer.encode("utf8")
                 elif item.filename == "word/settings.xml":
                     data = settings.encode("utf8")
                 elif item.filename == "word/styles.xml":

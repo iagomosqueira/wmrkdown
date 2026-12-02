@@ -165,4 +165,10 @@ quarto render myreport/myreport.qmd --to docx --metadata-file wmr.yml
 
 Both report types have the same cover fields and the same skeleton body: an introduction, a methods section and a figure with a caption.
 
+Fields left empty in the YAML (for example `bas_code: ""` or `reviewer_date: ""`) are not printed on the cover, colophon or justification.
+
+Level-1 headings starting with `Annex` (for example `# Annex 1 Individual sensitivity scores`) are placed after the Justification, each on a new page. Annex headings are unnumbered, as the Summary and Justification headings are.
+
+To add a digital cover page before the title page, set `cover_image` to an image path relative to the document (for example `cover_image: "cover.png"`). The image is placed at the top of its own page, 16.5 cm wide, followed by the title, subtitle and authors.
+
 Each function has its own help page, for example `?use_wmreport_qmd` or `?wmr_render`.
