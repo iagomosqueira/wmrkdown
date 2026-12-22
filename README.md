@@ -8,7 +8,7 @@
 ![GitHub issues](https://img.shields.io/github/issues/iagomosqueira/wmrkdown)
 <!-- badges: end -->
 
-The goal of wmrkdown is to provide `rmarkdown` and Quarto versions of WMR document templates.
+The goal of wmrkdown is to provide `rmarkdown` and Quarto versions of WMR / WUR document templates.
 
 | Template | Format | Output | Create with | Render with |
 |---|---|---|---|---|

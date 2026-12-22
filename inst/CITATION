@@ -1,0 +1,8 @@
+  @Manual{,
+    title = {wmrkdown: A set of templates to generate WUR and WMR
+      documents using (R)markdown},
+    author = {Iago Mosqueira},
+    year = {2026},
+    note = {R package version 0.4.0},
+    url = {https://github.com/iagomosqueira/wmrkdown},
+  }
