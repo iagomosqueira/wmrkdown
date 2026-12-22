@@ -2,6 +2,7 @@
 # wmrkdown
 
 <!-- badges: start -->
+[![License: EUPL 1.2](https://img.shields.io/badge/License-EUPL--1.2-blue.svg)](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
 [![name status badge](https://iagomosqueira.r-universe.dev/badges/:name)](https://iagomosqueira.r-universe.dev/)
 [![wmrkdown status badge](https://iagomosqueira.r-universe.dev/wmrkdown/badges/version)](https://iagomosqueira.r-universe.dev/wmrkdown)
 ![GitHub issues](https://img.shields.io/github/issues/iagomosqueira/wmrkdown)
