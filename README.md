@@ -2,29 +2,27 @@
 # wmrkdown
 
 <!-- badges: start -->
+[![name status badge](https://iagomosqueira.r-universe.dev/badges/:name)](https://iagomosqueira.r-universe.dev/)
+[![wmrkdown status badge](https://iagomosqueira.r-universe.dev/wmrkdown/badges/version)](https://iagomosqueira.r-universe.dev/wmrkdown)
+![GitHub issues](https://img.shields.io/github/issues/iagomosqueira/wmrkdown)
 <!-- badges: end -->
 
-The goal of wmrkdown is to provide `rmarkdown` and Quarto versions of WMR document templates. Three templates are provided:
+The goal of wmrkdown is to provide `rmarkdown` and Quarto versions of WMR document templates.
 
 | Template | Format | Output | Create with | Render with |
 |---|---|---|---|---|
 | Presentation | R Markdown | PDF (Beamer) | `use_presentation()` | `rmarkdown::render()` |
-| Working document | R Markdown | PDF | `use_working_document()` | `rmarkdown::render()` |
 | WMR report | R Markdown | Word (docx) | `use_wmreport()` | `rmarkdown::render()` |
 | WMR report | Quarto (qmd) | Word (docx) | `use_wmreport_qmd()` | `wmr_render()` |
+| Working document | R Markdown | PDF | `use_working_document()` | `rmarkdown::render()` |
 
 ## Installation
 
-You can install wmrkdown from [github](https://github.com/iagomosqueira/wmrkdown) with:
+You can install wmrkdown from [r-universe](https://iagomosqueira.r-universe.dev/wmrkdown) using:
 
 ``` r
-devtools::install_git("https://github.com/iagomosqueira/wmrkdown")
-```
-
-Make sure the required dependencies are available in your system:
-
-``` r
-install.packages(c("rmarkdown", "knitr", "bookdown"))
+install.packages("wmrkdown", repos=c("https://iagomosqueira.r-universe.dev",
+  "https://cloud.r-project.org"))
 ```
 
 The PDF templates need a LaTeX installation. If you do not have one, use the tinytex package:
@@ -34,7 +32,7 @@ install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
-The Quarto report needs the `quarto` R package and the Quarto CLI:
+The Quarto report template needs the `quarto` R package:
 
 ```r
 install.packages("quarto")
@@ -45,8 +43,8 @@ install.packages("quarto")
 The package provides:
 
 - `presentation()`, a Beamer output format with WUR styling, used in the YAML of a presentation.
-- `working_document()`, a PDF output format with numbered sections and a custom header.
 - `wmreport()`, a Word output format with the WMR reference document and Lua filter, used in the YAML of an R Markdown report.
+- `working_document()`, a PDF output format with numbered sections and a custom header, useful for working groups. Not an official WMR template.
 - `use_presentation()`, `use_working_document()` and `use_wmreport()`, which create an R Markdown file from a template. Named arguments set YAML fields in the new file.
 - `use_wmreport_qmd()`, which creates a new Quarto report.
 - `wmr_render()`, which renders a Quarto report to the WMR Word style.
@@ -62,7 +60,7 @@ Create the presentation file `example.Rmd` in the current folder. Named argument
 ``` r
 library(wmrkdown)
 
-use_presentation("example", title = "My talk", author = "Iago Mosqueira")
+use_presentation("example", title = "My talk", author = "Name Surname")
 ```
 
 Edit the file, then render it to PDF:
