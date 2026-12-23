@@ -7,11 +7,13 @@ importFrom("utils",
   "modifyList")
 
 importFrom("ggplot2",
+  ".pt",
   "aes",
   "coord_cartesian",
   "geom_rect",
   "geom_text",
   "ggplot",
+  "margin",
   "scale_colour_identity",
   "scale_fill_identity",
   "theme",

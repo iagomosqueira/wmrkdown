@@ -7,8 +7,7 @@
 # Distributed under the terms of the EUPL-1.2
 
 
-globalVariables(c(".pt", "colour", "label", "margin", "number",
-  "text_colour", "x"))
+globalVariables(c("colour", "label", "number", "text_colour", "x"))
 
 # functions {{{
 

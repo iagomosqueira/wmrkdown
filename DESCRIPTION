@@ -1,4 +1,4 @@
-Package: wmrkdowns
+Package: wmrkdown
 Title: A set of templates to generate WUR and WMR documents using (R)markdown and quarto
 Version: 0.4.0
 Authors@R: c(
