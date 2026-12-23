@@ -13,8 +13,10 @@ fontsize: 12pt
 ---
 
 ```{r, knitr, include=FALSE}
+# SET knitr and plot options
 knitr::opts_chunk$set(cache=FALSE, out.width="60%", fig.align="center",
-  fig.path="report", echo=FALSE, warning=FALSE, message=FALSE)
+  fig.path="report", echo=FALSE, warning=FALSE, message=FALSE,
+  dev = "cairo_pdf")
 
 # IGNORE captions if set
 knitr::opts_hooks$set(fig.cap = function(options) { options$fig.cap <- ""; options})
@@ -55,3 +57,17 @@ contents...
 :::
 
 ::::
+
+## Frame using `block_plot`
+
+```{r blocks-data, include=FALSE}
+blocks <- list(
+  list(number = "3", text = "candidate procedures"),
+  list(number = "60%", text = "tuning target"),
+  list(number = "1", text = "decision asked", colour = "#FF810A",
+    text_colour = "black"))
+```
+
+```{r blocks, fig.width=5.5, fig.height=square_height(blocks, 5.5), out.width="90%", dev="cairo_pdf"}
+block_plot(blocks, width = 5.5, number_pt = 28, text_pt = 14)
+```
