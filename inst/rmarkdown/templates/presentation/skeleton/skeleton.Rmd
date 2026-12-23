@@ -71,3 +71,14 @@ blocks <- list(
 ```{r blocks, fig.width=5.5, fig.height=square_height(blocks, 5.5), out.width="90%", dev="cairo_pdf"}
 block_plot(blocks, width = 5.5, number_pt = 28, text_pt = 14)
 ```
+
+## A callout plot
+
+```{r callout, fig.width=6, fig.height=4, out.width="50%", dev="cairo_pdf"}
+callout_plot(heading="WARNING",
+  "Adoption must not be delayed to avoid further problems with certification",
+  icon = "warning", accent="red", heading_pt=20)
+```
+
+
+

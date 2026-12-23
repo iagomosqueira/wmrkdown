@@ -15,7 +15,10 @@ Imports:
   ggplot2,
   xml2, 
   yaml
-Suggests: quarto
+Suggests:
+  quarto,
+  png,
+  rsvg
 License: EUPL
 Encoding: UTF-8
 Config/roxygen2/version: 8.1.2
