@@ -1,14 +1,30 @@
 import("knitr")
 import("rmarkdown")
 import("xml2")
-importFrom("stats", "setNames")
-importFrom("utils", "modifyList")
+importFrom("stats",
+  "setNames")
+importFrom("utils",
+  "modifyList")
 
-export("presentation")
-export("use_presentation")
-export("use_working_document")
-export("use_wmreport")
-export("use_wmreport_qmd")
-export("working_document")
-export("wmr_render")
-export("wmreport")
+importFrom("ggplot2",
+  "aes",
+  "coord_cartesian",
+  "geom_rect",
+  "geom_text",
+  "ggplot",
+  "scale_colour_identity",
+  "scale_fill_identity",
+  "theme",
+  "theme_void")
+
+export(
+  "block_plot",
+  "presentation",
+  "square_height",
+  "use_presentation",
+  "use_working_document",
+  "use_wmreport",
+  "use_wmreport_qmd",
+  "working_document",
+  "wmr_render",
+  "wmreport")

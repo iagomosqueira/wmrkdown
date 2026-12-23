@@ -1,15 +1,21 @@
-Package: wmrkdown
-Title: A set of templates to generate WUR and WMR documents using (R)markdown
+Package: wmrkdowns
+Title: A set of templates to generate WUR and WMR documents using (R)markdown and quarto
 Version: 0.4.0
 Authors@R: c(
   person("Iago", "Mosqueira", email = "iago.mosqueira@wur.nl",
     role = "cre", comment=c(c(ORCID = "0000-0002-3252-0591"))))
-Description: A series of templates are provided that allow using (R)markdown and pandoc to generate documents following the styles required by Wageningen University and Research (WUR) nd Wageningen Marine Research (WMR).
+Description: A series of templates are provided that allow using (R)markdown and quarto to generate documents and presentations following the styles required by Wageningen University and Research (WUR) and Wageningen Marine Research (WMR).
 URL: https://github.com/iagomosqueira/wmrkdown
 BugReports: https://github.com/iagomosqueira/wmrkdown/issues
-Depends: rmarkdown, knitr
-Imports: bookdown, xml2, yaml
+Depends:
+  rmarkdown,
+  knitr
+Imports:
+  bookdown,
+  ggplot2,
+  xml2, 
+  yaml
 Suggests: quarto
 License: EUPL
 Encoding: UTF-8
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
