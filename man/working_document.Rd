@@ -4,12 +4,20 @@
 \alias{working_document}
 \title{Custom report format}
 \usage{
-working_document(left_header = "", right_header = "", ...)
+working_document(
+  left_header = "",
+  right_header = "",
+  float_barrier = TRUE,
+  ...
+)
 }
 \arguments{
 \item{left_header}{Text for the left page header. Default: "".}
 
 \item{right_header}{Text for the right page header. Default: "".}
+
+\item{float_barrier}{Logical. If `TRUE`, adds the `placeins` package to the
+LaTeX preamble, which prevents floats from moving past section boundaries.}
 
 \item{...}{Additional arguments passed to [bookdown::pdf_document2()].}
 }

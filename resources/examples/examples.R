@@ -28,7 +28,7 @@ rmarkdown::render(rmd)
 
 # -- WMR report from Rmd {{{ ----
 
-unlink("report.Rmd")
+unlink("report.*")
 
 str(template_fields("wmreport"))
 
