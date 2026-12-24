@@ -148,7 +148,7 @@ use_working_document <- function(file, ...) {
 #' @seealso [wmreport()], [use_wmreport_qmd()]
 #' @export
 use_wmreport <- function(file, ...) {
-  use_wmr_template("wmreport", file, create_dir = TRUE, ...)
+  use_wmr_template("wmreport", file, create_dir = FALSE, ...)
 }
 
 # }}}
@@ -194,4 +194,19 @@ use_wmreport_qmd <- function(file = "report", dir = ".", overwrite = FALSE) {
   invisible(out)
 }
 
+# }}}
+
+# -- template_fields {{{
+
+#' @title Template fields
+#' @description Lists the YAML fields of a template, with their defaults.
+#' @param template One of "wmreport", "presentation" or "working_document".
+#' @return A named list.
+template_fields <- function(template = c("wmreport", "presentation",
+  "working_document")) {
+  template <- match.arg(template)
+  rmarkdown::yaml_front_matter(system.file("rmarkdown", "templates",
+    template, "skeleton", "skeleton.Rmd", package = "wmrkdown",
+    mustWork = TRUE))
+}
 # }}}

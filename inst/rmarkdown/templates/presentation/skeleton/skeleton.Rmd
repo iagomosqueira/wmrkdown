@@ -14,11 +14,11 @@ fontsize: 12pt
 
 ```{r, knitr, include=FALSE}
 # SET knitr and plot options
-knitr::opts_chunk$set(cache=FALSE, out.width="60%", fig.align="center",
-  fig.path="report", echo=FALSE, warning=FALSE, message=FALSE,
-  dev = "cairo_pdf")
+knitr::opts_chunk$set(cache=FALSE, echo=FALSE, warning=FALSE, message=FALSE,
+  out.width="90%", out.height="70%", out.extra="keepaspectratio",
+  fig.align="center", dev="cairo_pdf")
 
-# IGNORE captions if set
+# IGNORE captions if set, so chunks can be copied from report
 knitr::opts_hooks$set(fig.cap = function(options) { options$fig.cap <- ""; options})
 ```
 

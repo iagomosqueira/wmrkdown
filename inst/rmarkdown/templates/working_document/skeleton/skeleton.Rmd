@@ -14,16 +14,30 @@ output:
 tags:
 abstract: |
   Abstract
-bibliography:
+references:
+- id: wmrkdown
+  type: software
+  author:
+  - family: Mosqueira
+    given: Iago
+  title: "[wmrkdown]{.nocase}: A set of templates to generate WUR and WMR documents using (R)markdown"
+  issued:
+    year: 2026
+  version: 0.4.0
+  URL: https://github.com/iagomosqueira/wmrkdown
 license: Creative Commons Attribution-ShareAlike 4.0 International Public License
 ---
 
 ```{r options, echo=FALSE, message=FALSE, warning=FALSE}
 library(knitr)
 opts_chunk$set(echo=FALSE, message=FALSE, warning=FALSE)
+
+library(flextable)
 ```
 
 # Introduction
+
+[@wmrkdown]
 
 # Materials and Methods
 

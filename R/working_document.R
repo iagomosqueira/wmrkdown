@@ -40,6 +40,7 @@ header_file <- function(left, right) {
 
   writeLines(
     c(
+      "\\usepackage[section]{placeins}",
       "\\usepackage{fancyhdr}",
       "\\pagestyle{fancy}",
       paste0("\\fancyhead[L]{", left, "}"),

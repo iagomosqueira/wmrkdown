@@ -27,6 +27,7 @@ export(
   "callout_plot",
   "presentation",
   "square_height",
+  "template_fields",
   "use_presentation",
   "use_working_document",
   "use_wmreport",
